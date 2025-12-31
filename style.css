@@ -1,0 +1,180 @@
+:root {
+  --primary-color: #ffffff;
+  --accent-color: #7aa0ff;
+  --bg-color: #050510;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#webcam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0; /* Hidden but active */
+  pointer-events: none;
+  z-index: 0;
+}
+
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to canvas if needed, but here mainly for UI */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#loading-screen, #start-screen {
+  background: rgba(5, 5, 16, 0.9);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: auto;
+  transition: opacity 0.5s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none !important;
+  visibility: hidden; /* Ensure it doesn't block clicks */
+}
+
+/* Loading */
+.progress-bar {
+  width: 300px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 20px auto;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+/* Instructions */
+.gesture-guide {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.guide-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  font-size: 2rem;
+}
+
+#start-btn {
+  background: linear-gradient(45deg, #7aa0ff, #c084fc);
+  border: none;
+  padding: 12px 30px;
+  color: white;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(122, 160, 255, 0.5);
+}
+
+/* Feedback Layer */
+#feedback-layer {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+
+#gesture-icon {
+  font-size: 3rem;
+  opacity: 0.7;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  transition: transform 0.3s ease;
+}
+
+/* Fallback */
+#no-webgl {
+  z-index: 100;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.css-stars {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: 100px 200px #fff, 300px 400px #fff, 500px 100px #fff, 
+              200px 500px #fff, 800px 300px #fff, 600px 600px #fff,
+              100px 800px #fff, 900px 100px #fff, 400px 400px #fff;
+  animation: animStar 50s linear infinite;
+}
+
+.css-stars:after {
+  content: " ";
+  position: absolute;
+  top: 2000px;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: 100px 200px #fff, 300px 400px #fff, 500px 100px #fff, 
+              200px 500px #fff, 800px 300px #fff, 600px 600px #fff,
+              100px 800px #fff, 900px 100px #fff, 400px 400px #fff;
+}
+
+@keyframes animStar {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2000px); }
+}

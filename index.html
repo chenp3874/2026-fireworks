@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>2026 新年快乐 - 沉浸式体验</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+      <!-- Loading Screen -->
+      <div id="loading-screen">
+        <div class="loader-content">
+          <h1>正在加载体验...</h1>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <p id="loading-text">正在初始化星空...</p>
+        </div>
+      </div>
+
+      <!-- Start Screen / Instructions -->
+      <div id="start-screen" class="hidden">
+        <h1>2026 互动星空</h1>
+        <div class="instructions">
+          <p>感受星辰与时间的流转</p>
+          <div class="gesture-guide">
+            <div class="guide-item">
+              <span class="icon">✨</span>
+              <span>拖拽绘制星尘轨迹</span>
+            </div>
+            <div class="guide-item">
+              <span class="icon">🌠</span>
+              <span>静待倒计时开启</span>
+            </div>
+          </div>
+          <button id="start-btn">开启旅程</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fallback -->
+    <div id="no-webgl" class="hidden">
+      <h1>您的浏览器不支持 WebGL。</h1>
+      <div class="css-stars"></div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
